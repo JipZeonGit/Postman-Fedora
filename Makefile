@@ -12,7 +12,7 @@ RPMBUILD_DIR := $(BUILD_DIR)/rpmbuild
 RPM_OUT      := $(RPMBUILD_DIR)/RPMS/x86_64
 SPEC         := $(BUILD_DIR)/$(NAME).spec
 
-.PHONY: deps package install clean
+.PHONY: deps package install clean distclean
 
 # ── Shared ──────────────────────────────────────────────────────────────
 deps:
@@ -42,4 +42,8 @@ install:
 
 # ── Cleanup ─────────────────────────────────────────────────────────────
 clean:
-	rm -rf $(BUILD_DIR) $(OUT_DIR)
+	rm -rf $(BUILD_DIR)
+
+distclean: clean
+	rm -rf $(OUT_DIR)
+

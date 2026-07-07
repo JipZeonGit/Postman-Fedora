@@ -75,7 +75,8 @@ Uninstall: `sudo dnf remove postman`
 #### Clean Build Artifacts
 
 ```bash
-make clean       # Remove build/ and out/ directories
+make clean       # Remove intermediate build directory (build/)
+make distclean   # Remove both build/ and out/ directories
 ```
 
 ### Subsequent Updates
@@ -170,7 +171,8 @@ make install     # 安装 RPM（需要 sudo）
 #### 清理构建产物
 
 ```bash
-make clean       # 清理 build/ 和 out/ 目录
+make clean       # 清理临时构建目录 (build/)
+make distclean   # 清理 build/ 和 out/ 目录
 ```
 
 ### 后续更新
@@ -265,7 +267,8 @@ make install     # 安裝 RPM（需要 sudo）
 #### 清理構建產物
 
 ```bash
-make clean       # 清理 build/ 和 out/ 目錄
+make clean       # 清理臨時構建目錄 (build/)
+make distclean   # 清理 build/ 和 out/ 目錄
 ```
 
 ### 後續更新
