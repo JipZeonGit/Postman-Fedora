@@ -1,0 +1,9 @@
+# Build artifacts
+build/
+out/
+rpmbuild/
+*.spec
+*.rpm
+
+# Downloaded source (tracked separately or fetched by user)
+downloads/

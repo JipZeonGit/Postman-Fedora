@@ -1,0 +1,58 @@
+Name:           postman
+Version:        @@VERSION@@
+Release:        1%{?dist}
+Summary:        Build, test, and document APIs
+License:        Proprietary
+URL:            https://www.postman.com/
+Source0:        %{name}-%{version}.tar.gz
+Source1:        postman.desktop
+AutoReqProv:    no
+%global debug_package %{nil}
+
+%description
+Postman is an API platform for building and using APIs.
+This package wraps the official Linux x64 tarball for Fedora.
+
+%prep
+%setup -q -n Postman
+
+%install
+rm -rf %{buildroot}
+mkdir -p %{buildroot}/opt/Postman/app
+cp -a app/* %{buildroot}/opt/Postman/app/
+# Symlink top-level binary
+ln -sf app/Postman %{buildroot}/opt/Postman/Postman
+
+# Wrapper script
+mkdir -p %{buildroot}/usr/bin
+cat > %{buildroot}/usr/bin/postman << 'WRAPPER'
+#!/bin/sh
+cd /opt/Postman
+exec ./Postman "$@"
+WRAPPER
+chmod 755 %{buildroot}/usr/bin/postman
+
+# Desktop entry
+mkdir -p %{buildroot}/usr/share/applications
+cp %{SOURCE1} %{buildroot}/usr/share/applications/postman.desktop
+
+# Icon
+mkdir -p %{buildroot}/usr/share/icons/hicolor/512x512/apps
+cp app/resources/app/assets/icon.png %{buildroot}/usr/share/icons/hicolor/512x512/apps/postman.png
+
+%files
+%dir /opt/Postman
+/opt/Postman/app
+/opt/Postman/Postman
+/usr/bin/postman
+/usr/share/applications/postman.desktop
+/usr/share/icons/hicolor/512x512/apps/postman.png
+
+%preun
+if [ $1 -eq 0 ]; then
+    rm -f /usr/bin/postman
+fi
+
+%changelog
+* @@DATE@@ Postman-Fedora <noreply@localhost> - @@VERSION@@-1
+- Initial package for Fedora

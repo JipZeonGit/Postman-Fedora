@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Postman
+Comment=Build, test, and document APIs
+Exec=postman %U
+Icon=postman
+Type=Application
+Categories=Development;
+MimeType=x-scheme-handler/postman;
